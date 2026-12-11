@@ -1,0 +1,11 @@
+{
+    "mcpServers": {
+        "laravel-boost": {
+            "command": "/Users/arseniy/Library/Application Support/Herd/bin/php85",
+            "args": [
+                "/Users/arseniy/WebProjects/todos/backend/artisan",
+                "boost:mcp"
+            ]
+        }
+    }
+}
