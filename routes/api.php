@@ -5,3 +5,4 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/todos', TodoController::class);
+Route::post('/todos', [TodoController::class, 'store']);

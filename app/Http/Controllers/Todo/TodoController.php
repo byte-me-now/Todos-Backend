@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Todo;
 
+use App\Http\Requests\TodoRequest;
 use App\Models\Todo;
 use Illuminate\Http\Request;
 
@@ -16,8 +17,11 @@ class TodoController
         );
     }
 
-    public function store(Request $request)
+    public function store(TodoRequest $request)
     {
-        // soon...
+        $todo = Todo::query()
+            ->create($request->validated());
+
+        return response()->json($todo, 201);
     }
 }
