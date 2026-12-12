@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Todo;
 
 use App\Http\Requests\TodoRequest;
 use App\Models\Todo;
-use Illuminate\Http\Request;
 
 class TodoController
 {
@@ -23,5 +22,12 @@ class TodoController
             ->create($request->validated());
 
         return response()->json($todo, 201);
+    }
+
+    public function destroy(Todo $todo)
+    {
+        $todo->delete();
+
+        return response()->json(null, 204);
     }
 }
