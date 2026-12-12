@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Todo;
 
+use Illuminate\Foundation\Http\FormRequest;
 use App\Http\Requests\TodoRequest;
 use App\Models\Todo;
 
@@ -27,6 +28,16 @@ class TodoController
     public function destroy(Todo $todo)
     {
         $todo->delete();
+
+        return response()->json(null, 204);
+    }
+
+    public function update(FormRequest $request, Todo $todo)
+    {
+        $validated = $request->validate([
+            'completed' => 'boolean|required',
+        ]);
+        $todo->update($validated);
 
         return response()->json(null, 204);
     }
