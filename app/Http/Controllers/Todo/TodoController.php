@@ -41,4 +41,13 @@ class TodoController
 
         return response()->json(null, 204);
     }
+
+    public function destroyAllCompleted()
+    {
+        Todo::query()
+            ->where('completed', 1)
+            ->delete();
+
+        return response()->json(null, 204);
+    }
 }
